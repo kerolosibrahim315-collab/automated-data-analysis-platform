@@ -63,3 +63,78 @@ automated-data-analysis-platform/
 ├── requirements.txt        # Required Python dependencies
 ├── .gitignore              # Ignored cache, virtual env, and secret files
 └── README.md               # Project documentation
+```
+
+---
+
+## Getting Started (Run Locally)
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/kerolosibrahim315-collab/automated-data-analysis-platform.git](https://github.com/kerolosibrahim315-collab/automated-data-analysis-platform.git)
+cd automated-data-analysis-platform
+```
+
+### 2. Create and activate a virtual environment (recommended)
+```bash
+python -m venv .venv
+```
+
+- **Windows (Git Bash):**
+  ```bash
+  source .venv/Scripts/activate
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  .venv\Scripts\Activate.ps1
+  ```
+- **macOS / Linux:**
+  ```bash
+  source .venv/bin/activate
+  ```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit app
+```bash
+streamlit run app.py
+```
+
+The app will open automatically in your browser (usually at `http://localhost:8501`).
+
+---
+
+## Example Test Case (Stack Overflow Developer Survey)
+
+The platform was tested end-to-end using a Stack Overflow Developer Survey dataset (**8,847 rows**, **24 columns** after initial cleaning):
+
+- **Missing Values & Outliers:** Cleaned with median imputation and IQR handling (**0 missing cells** remaining).
+- **Label Encoding:** Applied to 8 categorical columns (`Age`, `Education`, `OrgSize`, `AISelect`, `AIDaily`, `AISentiment`, `AITrust`, `AIWorkCurrentlyUse`), adding 8 encoded columns (`24 → 32`).
+- **One-Hot Encoding:** Applied to `Industry` and `Employment` with `drop_first` enabled and a max unique limit of `25` (`32 → 57` columns). High-cardinality columns (`Country`, `Role`) were automatically skipped.
+- **Feature Scaling:** Applied `StandardScaler` to the 5 numeric columns (`WorkExp`, `YearsCode`, `JobSat`, `Compensation`, `ConvertedCompYearly`), producing the final **8,847 × 62** dataset.
+- **Notable Data Quality Findings:**
+  - `WorkExp` and `YearsCode` showed a strong positive correlation (`0.7756`).
+  - `WorkExp` vs. `ConvertedCompYearly` showed a higher Spearman correlation (`0.2469`) than Pearson (`0.2131`), reflecting a non-linear/skewed salary relationship.
+  - Unexpected string values (`-3`, `5`, `42`, `150`, `999`) were spotted inside the categorical `Age` column during encoding inspection.
+  - Multi-value semicolon-separated responses in `AIWorkCurrentlyUse` produced high unique combinations when label-encoded directly.
+
+> **Note:** The application is fully generic and works with any new CSV or Excel dataset without modifying the code.
+
+---
+
+## Tech Stack
+
+- **Python**
+- **Streamlit** (Web UI)
+- **Pandas & NumPy** (Data manipulation & statistics)
+- **Scikit-learn** (Encoding & scaling)
+- **Interactive plotting & PDF reporting libraries** (listed in `requirements.txt`)
+
+---
+
+## Author
+
+- **Kerolos Ibrahim** — [@kerolosibrahim315-collab](https://github.com/kerolosibrahim315-collab)
